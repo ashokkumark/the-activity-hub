@@ -1,0 +1,22 @@
+export const questionsData = [
+    {prompt: 'Ask about time: "___ are you coming?"', answer: 'When', options: ['When', 'Where', 'Why', 'What']},
+    {prompt: 'Ask about place: "___ is my toy?"', answer: 'Where', options: ['Where', 'When', 'What', 'Who']},
+    {prompt: 'Ask about reason: "___ is the sky blue?"', answer: 'Why', options: ['Why', 'What', 'Where', 'When']},
+    {prompt: 'Ask about thing: "___ is that?"', answer: 'What', options: ['What', 'Who', 'Where', 'When']},
+    {prompt: 'Ask about person: "___ is your best friend?"', answer: 'Who', options: ['Who', 'What', 'Where', 'When']},
+    {prompt: 'Ask about location: "___ should I put this?"', answer: 'Where', options: ['Where', 'When', 'What', 'How']},
+    {prompt: 'Ask about method: "___ do you make cookies?"', answer: 'How', options: ['How', 'What', 'Why', 'When']},
+    {prompt: 'Ask about time: "___ is your birthday?"', answer: 'When', options: ['When', 'Where', 'What', 'Who']},
+    {prompt: 'Ask about person: "___ is knocking?"', answer: 'Who', options: ['Who', 'What', 'When', 'Where']},
+    {prompt: 'Ask about reason: "___ are you crying?"', answer: 'Why', options: ['Why', 'What', 'When', 'Where']},
+    {prompt: 'Ask about thing: "___ color is your shirt?"', answer: 'What', options: ['What', 'Which', 'Where', 'Who']},
+    {prompt: 'Ask about place: "___ do you live?"', answer: 'Where', options: ['Where', 'When', 'Why', 'What']},
+    {prompt: 'Ask about method: "___ old are you?"', answer: 'How', options: ['How', 'What', 'When', 'Why']},
+    {prompt: 'Ask about time: "___ does school start?"', answer: 'When', options: ['When', 'Where', 'What', 'Why']},
+    {prompt: 'Ask about person: "___ is your teacher?"', answer: 'Who', options: ['Who', 'What', 'Where', 'When']},
+    {prompt: 'Ask about reason: "___ do birds fly?"', answer: 'Why', options: ['Why', 'How', 'What', 'When']},
+    {prompt: 'Ask about thing: "___ is your favorite food?"', answer: 'What', options: ['What', 'Who', 'Where', 'Why']},
+    {prompt: 'Ask about place: "___ is the bathroom?"', answer: 'Where', options: ['Where', 'When', 'What', 'Who']},
+    {prompt: 'Ask about method: "___ many apples?"', answer: 'How', options: ['How', 'What', 'Who', 'Why']},
+    {prompt: 'Ask about person: "___ won the game?"', answer: 'Who', options: ['Who', 'What', 'When', 'Where']}
+  ];

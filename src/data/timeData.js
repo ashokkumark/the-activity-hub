@@ -1,0 +1,22 @@
+export const timeData = [
+    {time: '3:00', display: '3 o\'clock', hour: 3, minute: 0, options: ['3:00', '6:00', '9:00', '12:00']},
+    {time: '6:00', display: '6 o\'clock', hour: 6, minute: 0, options: ['6:00', '3:00', '9:00', '12:00']},
+    {time: '9:00', display: '9 o\'clock', hour: 9, minute: 0, options: ['9:00', '3:00', '6:00', '12:00']},
+    {time: '12:00', display: '12 o\'clock', hour: 12, minute: 0, options: ['12:00', '6:00', '3:00', '9:00']},
+    {time: '3:30', display: 'Half past 3', hour: 3, minute: 30, options: ['3:30', '3:00', '4:00', '2:30']},
+    {time: '6:30', display: 'Half past 6', hour: 6, minute: 30, options: ['6:30', '6:00', '7:00', '5:30']},
+    {time: '9:30', display: 'Half past 9', hour: 9, minute: 30, options: ['9:30', '9:00', '10:00', '8:30']},
+    {time: '1:00', display: '1 o\'clock', hour: 1, minute: 0, options: ['1:00', '2:00', '12:00', '11:00']},
+    {time: '2:00', display: '2 o\'clock', hour: 2, minute: 0, options: ['2:00', '3:00', '1:00', '4:00']},
+    {time: '4:00', display: '4 o\'clock', hour: 4, minute: 0, options: ['4:00', '5:00', '3:00', '6:00']},
+    {time: '5:00', display: '5 o\'clock', hour: 5, minute: 0, options: ['5:00', '6:00', '4:00', '7:00']},
+    {time: '7:00', display: '7 o\'clock', hour: 7, minute: 0, options: ['7:00', '8:00', '6:00', '9:00']},
+    {time: '8:00', display: '8 o\'clock', hour: 8, minute: 0, options: ['8:00', '9:00', '7:00', '10:00']},
+    {time: '10:00', display: '10 o\'clock', hour: 10, minute: 0, options: ['10:00', '11:00', '9:00', '12:00']},
+    {time: '11:00', display: '11 o\'clock', hour: 11, minute: 0, options: ['11:00', '12:00', '10:00', '1:00']},
+    {time: '1:30', display: 'Half past 1', hour: 1, minute: 30, options: ['1:30', '1:00', '2:00', '12:30']},
+    {time: '2:30', display: 'Half past 2', hour: 2, minute: 30, options: ['2:30', '2:00', '3:00', '1:30']},
+    {time: '4:30', display: 'Half past 4', hour: 4, minute: 30, options: ['4:30', '4:00', '5:00', '3:30']},
+    {time: '5:30', display: 'Half past 5', hour: 5, minute: 30, options: ['5:30', '5:00', '6:00', '4:30']},
+    {time: '7:30', display: 'Half past 7', hour: 7, minute: 30, options: ['7:30', '7:00', '8:00', '6:30']}
+  ];

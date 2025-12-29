@@ -1,0 +1,22 @@
+export const daysMonthsData = [
+    {type: 'day', question: 'What comes after Monday?', answer: 'Tuesday', options: ['Tuesday', 'Wednesday', 'Sunday', 'Friday']},
+    {type: 'day', question: 'What day comes before Sunday?', answer: 'Saturday', options: ['Saturday', 'Friday', 'Monday', 'Thursday']},
+    {type: 'day', question: 'What is the first day of the week?', answer: 'Monday', options: ['Monday', 'Sunday', 'Tuesday', 'Saturday']},
+    {type: 'month', question: 'What month comes after January?', answer: 'February', options: ['February', 'March', 'December', 'April']},
+    {type: 'month', question: 'What is the first month of the year?', answer: 'January', options: ['January', 'December', 'March', 'February']},
+    {type: 'month', question: 'Which month has Christmas?', answer: 'December', options: ['December', 'November', 'January', 'October']},
+    {type: 'day', question: 'What day comes after Friday?', answer: 'Saturday', options: ['Saturday', 'Sunday', 'Thursday', 'Monday']},
+    {type: 'month', question: 'What month comes after June?', answer: 'July', options: ['July', 'August', 'May', 'June']},
+    {type: 'day', question: 'What comes after Tuesday?', answer: 'Wednesday', options: ['Wednesday', 'Thursday', 'Monday', 'Friday']},
+    {type: 'day', question: 'What day comes before Friday?', answer: 'Thursday', options: ['Thursday', 'Wednesday', 'Saturday', 'Tuesday']},
+    {type: 'month', question: 'What month comes after March?', answer: 'April', options: ['April', 'May', 'February', 'March']},
+    {type: 'month', question: 'Which month comes after September?', answer: 'October', options: ['October', 'November', 'August', 'September']},
+    {type: 'day', question: 'What day comes after Wednesday?', answer: 'Thursday', options: ['Thursday', 'Friday', 'Tuesday', 'Saturday']},
+    {type: 'month', question: 'What is the last month of the year?', answer: 'December', options: ['December', 'November', 'January', 'October']},
+    {type: 'day', question: 'What is the last day of the week?', answer: 'Sunday', options: ['Sunday', 'Saturday', 'Friday', 'Monday']},
+    {type: 'month', question: 'Which month comes after April?', answer: 'May', options: ['May', 'June', 'March', 'April']},
+    {type: 'month', question: 'What month has Halloween?', answer: 'October', options: ['October', 'November', 'September', 'December']},
+    {type: 'day', question: 'What day comes before Wednesday?', answer: 'Tuesday', options: ['Tuesday', 'Monday', 'Thursday', 'Sunday']},
+    {type: 'month', question: 'What month comes after August?', answer: 'September', options: ['September', 'October', 'July', 'August']},
+    {type: 'month', question: 'Which month has Valentine\'s Day?', answer: 'February', options: ['February', 'January', 'March', 'December']}
+  ];

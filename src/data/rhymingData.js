@@ -1,0 +1,22 @@
+export const rhymingData = [
+    {word: 'CAT', answer: 'HAT', options: ['HAT', 'DOG', 'BIRD', 'FISH']},
+    {word: 'DOG', answer: 'LOG', options: ['LOG', 'CAT', 'PIG', 'COW']},
+    {word: 'BEE', answer: 'TEA', options: ['TEA', 'ANT', 'FLY', 'BUG']},
+    {word: 'SUN', answer: 'FUN', options: ['FUN', 'MOON', 'STAR', 'SKY']},
+    {word: 'CAKE', answer: 'MAKE', options: ['MAKE', 'BREAD', 'COOKIE', 'PIE']},
+    {word: 'BOOK', answer: 'LOOK', options: ['LOOK', 'PAGE', 'READ', 'STORY']},
+    {word: 'FISH', answer: 'WISH', options: ['WISH', 'SHARK', 'WHALE', 'CRAB']},
+    {word: 'RAIN', answer: 'TRAIN', options: ['TRAIN', 'SNOW', 'WIND', 'CLOUD']},
+    {word: 'STAR', answer: 'CAR', options: ['CAR', 'MOON', 'ROCKET', 'PLANET']},
+    {word: 'TREE', answer: 'BEE', options: ['BEE', 'LEAF', 'BIRD', 'BRANCH']},
+    {word: 'HOUSE', answer: 'MOUSE', options: ['MOUSE', 'HOME', 'DOOR', 'ROOF']},
+    {word: 'BALL', answer: 'FALL', options: ['FALL', 'THROW', 'CATCH', 'BOUNCE']},
+    {word: 'NIGHT', answer: 'LIGHT', options: ['LIGHT', 'DARK', 'MOON', 'STARS']},
+    {word: 'BEAR', answer: 'CHAIR', options: ['CHAIR', 'LION', 'TIGER', 'DEER']},
+    {word: 'MOON', answer: 'SPOON', options: ['SPOON', 'STAR', 'SUN', 'SKY']},
+    {word: 'BLUE', answer: 'SHOE', options: ['SHOE', 'RED', 'GREEN', 'YELLOW']},
+    {word: 'PIG', answer: 'BIG', options: ['BIG', 'COW', 'FARM', 'SMALL']},
+    {word: 'SOCK', answer: 'CLOCK', options: ['CLOCK', 'SHOE', 'FOOT', 'TOE']},
+    {word: 'BELL', answer: 'SHELL', options: ['SHELL', 'RING', 'SOUND', 'TOWER']},
+    {word: 'KING', answer: 'RING', options: ['RING', 'QUEEN', 'CROWN', 'THRONE']}
+  ];
