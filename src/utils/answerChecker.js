@@ -39,6 +39,19 @@ export const checkGameAnswer = (gameId, item, selected) => {
     case 'chemistry':
       isCorrect = selected.toLowerCase() === item.answer.toLowerCase();
       break;
+    case 'storysequencing':
+      // Compare the user's sequence array against correct order
+      isCorrect = JSON.stringify(selected) === JSON.stringify(item.correctOrder);
+      break;
+    case 'antonyms':
+    case 'synonyms':
+    case 'oddoneout':
+    case 'comprehension1':
+    case 'comprehension2':
+    case 'syllables':
+    case 'sentencefix':
+      isCorrect = selected.toLowerCase() === item.answer.toLowerCase();
+      break;
     default:
       isCorrect = false;
   }

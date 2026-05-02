@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
+import { usePlayLimits } from '../hooks/usePlayLimits';
 
 const SpellingModule = ({onBack, wordBank}) => {
   const [screen, setScreen] = useState('select');
@@ -9,7 +10,30 @@ const SpellingModule = ({onBack, wordBank}) => {
   const [input, setInput] = useState('');
   const [feedback, setFeedback] = useState('');
 
+  // Play limits hook
+  const { checkCanPlay, incrementPlayCount } = usePlayLimits('spelling');
+  const [limitWarning, setLimitWarning] = useState(null);
+  const recordedRef = useRef(false);
+
+  // Increment play count when round completes
+  useEffect(() => {
+    if (screen === 'complete' && !recordedRef.current) {
+      recordedRef.current = true;
+      incrementPlayCount();
+    }
+    if (screen !== 'complete') recordedRef.current = false;
+  }, [screen, incrementPlayCount]);
+
   const startSpelling = (selectedLetter) => {
+    // Check if user can play
+    const { canPlay, message } = checkCanPlay();
+    if (!canPlay) {
+      setLimitWarning(message);
+      setScreen('limit-warning');
+      return;
+    }
+
+    setLimitWarning(null);
     const allWords = wordBank[selectedLetter];
     const selected = [];
     const copy = [...allWords];
@@ -125,6 +149,20 @@ const SpellingModule = ({onBack, wordBank}) => {
             <button onClick={() => setScreen('select')} className="bg-gradient-to-r from-pink-500 to-orange-400 text-white px-8 py-4 rounded-2xl text-2xl font-bold shadow-lg hover:scale-105 transition-all">Try Another Letter</button>
             <button onClick={onBack} className="bg-gradient-to-r from-pink-500 to-orange-400 text-white px-8 py-4 rounded-2xl text-2xl font-bold shadow-lg hover:scale-105 transition-all">Back to Hub</button>
           </div>
+        </div>
+      )}
+
+      {screen === 'limit-warning' && limitWarning && (
+        <div className="bg-white rounded-3xl p-16 shadow-lg text-center">
+          <div className="bg-gradient-to-r from-yellow-50 to-orange-50 border-4 border-orange-300 rounded-3xl p-6 mb-6">
+            <div className="text-6xl mb-3">{limitWarning.emoji}</div>
+            <h3 className="text-3xl font-['Bubblegum_Sans'] text-orange-600 mb-3">{limitWarning.title}</h3>
+            <p className="text-xl text-gray-700 leading-relaxed">{limitWarning.message}</p>
+          </div>
+          <button onClick={onBack}
+            className="bg-gradient-to-r from-purple-500 to-blue-500 text-white px-8 py-4 rounded-2xl text-2xl font-bold shadow-lg hover:scale-105 transition-all">
+            🎯 Try Another Game
+          </button>
         </div>
       )}
     </div>

@@ -1,9 +1,10 @@
 import React from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 
-const GenericGame = ({gameId, item, onAnswer, feedback, progress, activity}) => {
+const GenericGame = ({gameId, item, onAnswer, feedback, progress, activity, onBack}) => {
   const navigate = useNavigate();
   const { gradeId } = useParams();
+  const handleBack = onBack || (() => navigate(`/grade/${gradeId}`));
   
   if (!item) return null;
 
@@ -234,6 +235,86 @@ const GenericGame = ({gameId, item, onAnswer, feedback, progress, activity}) => 
           </>
         );
 
+      case 'antonyms':
+        return (
+          <>
+            <div className="text-4xl font-extrabold mb-4 text-rose-600">What is the OPPOSITE of...</div>
+            <div className="text-7xl mb-2 wiggle-emoji">{item.emoji}</div>
+            <div className="text-7xl font-extrabold text-gray-800 mb-8">{item.word}</div>
+            <div className="grid grid-cols-2 gap-5 max-w-2xl mx-auto">
+              {item.options.map((opt, idx) => (
+                <button key={idx} onClick={() => onAnswer(opt)} disabled={feedback !== ''}
+                  className="bg-gradient-to-br from-rose-100 to-pink-200 border-4 border-rose-400 p-6 rounded-3xl text-3xl font-bold hover:scale-105 transition-all shadow-md">
+                  {opt}
+                </button>
+              ))}
+            </div>
+          </>
+        );
+
+      case 'synonyms':
+        return (
+          <>
+            <div className="text-4xl font-extrabold mb-4 text-sky-600">Which word means the SAME as...</div>
+            <div className="text-7xl mb-2 wiggle-emoji">{item.emoji}</div>
+            <div className="text-7xl font-extrabold text-gray-800 mb-8">{item.word}</div>
+            <div className="grid grid-cols-2 gap-5 max-w-2xl mx-auto">
+              {item.options.map((opt, idx) => (
+                <button key={idx} onClick={() => onAnswer(opt)} disabled={feedback !== ''}
+                  className="bg-gradient-to-br from-sky-100 to-cyan-200 border-4 border-sky-400 p-6 rounded-3xl text-3xl font-bold hover:scale-105 transition-all shadow-md">
+                  {opt}
+                </button>
+              ))}
+            </div>
+          </>
+        );
+
+      case 'oddoneout':
+        return (
+          <>
+            <div className="text-4xl font-extrabold mb-8 text-orange-600">Which one does NOT belong? 🔍</div>
+            <div className="grid grid-cols-2 gap-5 max-w-2xl mx-auto">
+              {item.options.map((opt, idx) => (
+                <button key={idx} onClick={() => onAnswer(opt)} disabled={feedback !== ''}
+                  className="bg-gradient-to-br from-orange-100 to-amber-200 border-4 border-orange-400 p-6 rounded-3xl text-2xl font-bold hover:scale-105 transition-all shadow-md flex flex-col items-center gap-1">
+                  <span className="text-4xl">{item.emojis[idx]}</span>
+                  <span>{opt}</span>
+                </button>
+              ))}
+            </div>
+            {feedback === 'correct' && item.reason && (
+              <div className="mt-8 bg-gradient-to-r from-orange-50 to-yellow-50 border-4 border-orange-400 rounded-2xl p-5 text-xl text-orange-900">
+                💡 {item.reason}
+              </div>
+            )}
+          </>
+        );
+
+      case 'comprehension1':
+      case 'comprehension2': {
+        const isLevel2 = gameId === 'comprehension2';
+        return (
+          <>
+            <div className={`text-5xl mb-4 wiggle-emoji`}>{item.emoji}</div>
+            <div className={`bg-gradient-to-br ${isLevel2 ? 'from-teal-50 to-emerald-50 border-teal-300' : 'from-lime-50 to-green-50 border-lime-300'} border-4 rounded-2xl p-6 mb-6 text-left shadow-inner`}>
+              <p className="text-sm font-bold uppercase tracking-widest text-gray-400 mb-2">📖 Read this:</p>
+              <p className={`${isLevel2 ? 'text-xl' : 'text-2xl'} text-gray-800 leading-relaxed font-medium`}>{item.passage}</p>
+            </div>
+            <div className={`text-2xl font-extrabold mb-6 ${isLevel2 ? 'text-teal-700' : 'text-lime-700'}`}>
+              ❓ {item.question}
+            </div>
+            <div className="grid grid-cols-1 gap-4 max-w-2xl mx-auto">
+              {item.options.map((opt, idx) => (
+                <button key={idx} onClick={() => onAnswer(opt)} disabled={feedback !== ''}
+                  className={`bg-gradient-to-br ${isLevel2 ? 'from-teal-100 to-emerald-200 border-teal-400' : 'from-lime-100 to-green-200 border-lime-400'} border-4 px-6 py-4 rounded-2xl text-xl font-bold hover:scale-105 transition-all shadow-md text-left`}>
+                  {opt}
+                </button>
+              ))}
+            </div>
+          </>
+        );
+      }
+
       case 'time':
         return (
           <>
@@ -260,6 +341,43 @@ const GenericGame = ({gameId, item, onAnswer, feedback, progress, activity}) => 
           </>
         );
 
+      case 'syllables':
+        return (
+          <>
+            <div className="text-4xl font-extrabold mb-4 text-violet-600">How many syllables? 🔊</div>
+            <div className="text-7xl mb-2 wiggle-emoji">{item.emoji}</div>
+            <div className="text-7xl font-extrabold text-gray-800 mb-10">{item.word}</div>
+            <div className="grid grid-cols-4 gap-4 max-w-xl mx-auto">
+              {['1', '2', '3', '4'].map((num) => (
+                <button key={num} onClick={() => onAnswer(num)} disabled={feedback !== ''}
+                  className="bg-gradient-to-br from-violet-100 to-purple-200 border-4 border-violet-400 p-6 rounded-3xl text-5xl font-extrabold hover:scale-105 transition-all shadow-md">
+                  {num}
+                </button>
+              ))}
+            </div>
+            {feedback === 'correct' && (
+              <div className="mt-6 bg-violet-50 border-2 border-violet-300 rounded-2xl p-4 text-2xl font-bold text-violet-700">
+                ✅ {item.word} → {item.syllableBreak}
+              </div>
+            )}
+          </>
+        );
+
+      case 'sentencefix':
+        return (
+          <>
+            <div className="text-4xl font-extrabold mb-8 text-fuchsia-600">✍️ Pick the correct sentence!</div>
+            <div className="flex flex-col gap-4 max-w-2xl mx-auto">
+              {item.options.map((opt, idx) => (
+                <button key={idx} onClick={() => onAnswer(opt)} disabled={feedback !== ''}
+                  className="bg-gradient-to-br from-fuchsia-50 to-pink-100 border-4 border-fuchsia-300 px-6 py-4 rounded-2xl text-xl font-semibold hover:scale-102 hover:border-fuchsia-500 transition-all shadow-md text-left">
+                  {opt}
+                </button>
+              ))}
+            </div>
+          </>
+        );
+
       default:
         return <div>Game not found</div>;
     }
@@ -272,7 +390,7 @@ const GenericGame = ({gameId, item, onAnswer, feedback, progress, activity}) => 
           {activity?.icon} {activity?.title}
         </h2>
         <button 
-          onClick={() => navigate(`/grade/${gradeId}`)} 
+          onClick={handleBack} 
           className="bg-gradient-to-r from-purple-500 to-blue-500 text-white px-6 py-3 rounded-xl font-bold text-lg shadow-lg hover:scale-105 transition-all"
         >
           ← Back

@@ -39,6 +39,30 @@ export const loadGameData = async (gameId) => {
     case 'chemistry':
       const { chemistryData } = await import('../data/chemistryData');
       return chemistryData;
+    case 'storysequencing':
+      const { storySequencingData } = await import('../data/storySequencingData');
+      return storySequencingData;
+    case 'antonyms':
+      const { antonymsData } = await import('../data/antonymsData');
+      return antonymsData;
+    case 'synonyms':
+      const { synonymsData } = await import('../data/synonymsData');
+      return synonymsData;
+    case 'oddoneout':
+      const { oddOneOutData } = await import('../data/oddOneOutData');
+      return oddOneOutData;
+    case 'comprehension1':
+      const { comprehension1Data } = await import('../data/comprehension1Data');
+      return comprehension1Data;
+    case 'comprehension2':
+      const { comprehension2Data } = await import('../data/comprehension2Data');
+      return comprehension2Data;
+    case 'syllables':
+      const { syllablesData } = await import('../data/syllablesData');
+      return syllablesData;
+    case 'sentencefix':
+      const { sentenceFixData } = await import('../data/sentenceFixData');
+      return sentenceFixData;
     default:
       return null;
   }

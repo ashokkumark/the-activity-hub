@@ -47,13 +47,5 @@ export const GRADES = [
     color: 'from-cyan-400 to-blue-500',
     description: 'Perfect for ages 10-11',
     ageRange: '10-11 years'
-  },
-  {
-    id: 'grade6',
-    title: '6th Grade',
-    icon: '🔬',
-    color: 'from-violet-400 to-purple-600',
-    description: 'Perfect for ages 11-12',
-    ageRange: '11-12 years'
   }
 ];

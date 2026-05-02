@@ -1,0 +1,48 @@
+// Explorer games config for the World Explorer hub
+export const EXPLORER_GAMES = [
+  {
+    id: 'flags',
+    title: 'Country Flags',
+    icon: '🚩',
+    description: 'Can you name the country from its flag?',
+    color: 'from-red-400 to-orange-400',
+    count: 60,
+    ageRange: 'Ages 6+',
+  },
+  {
+    id: 'capitals',
+    title: 'World Capitals',
+    icon: '🏛️',
+    description: 'Match countries to their capital cities!',
+    color: 'from-blue-400 to-cyan-500',
+    count: 60,
+    ageRange: 'Ages 8+',
+  },
+  {
+    id: 'usstates',
+    title: 'US States',
+    icon: '🇺🇸',
+    description: 'Learn all 50 US states and their capitals!',
+    color: 'from-indigo-400 to-blue-600',
+    count: 50,
+    ageRange: 'Ages 7+',
+  },
+  {
+    id: 'continents',
+    title: 'Continents',
+    icon: '🌍',
+    description: 'Explore the 7 continents and their facts!',
+    color: 'from-green-400 to-emerald-500',
+    count: 7,
+    ageRange: 'Ages 6+',
+  },
+  {
+    id: 'oceans',
+    title: 'Oceans & Seas',
+    icon: '🌊',
+    description: 'Dive into the world\'s 5 oceans!',
+    color: 'from-sky-400 to-blue-500',
+    count: 5,
+    ageRange: 'Ages 6+',
+  },
+];
